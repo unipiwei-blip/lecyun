@@ -36,7 +36,7 @@ body {
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
 }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 button { font-family: inherit; cursor: pointer; }
@@ -316,12 +316,29 @@ body[data-hero="page"] .nav-drop__menu a { color: var(--ink) !important; }
 .article-wrap { max-width: 900px; margin: 0 auto; }
 .article-meta { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 14px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .article-content { font-size: 16px; line-height: 1.95; color: #33435c; }
-.article-content h2 { font-size: 24px; margin: 36px 0 16px; }
-.article-content p { margin-bottom: 18px; }
+.article-content h2 { font-size: 24px; margin: 36px 0 16px; text-indent: 2em; }
+.article-content > p { margin-bottom: 18px; text-indent: 2em; }
+/* 文章类正文：所有层级小标题一律段首空两字符，与正文保持一致，不顶格 */
+.article-content h3,
+.article-content h4,
+.prose h2,
+.prose h3,
+.ua-block h2,
+.related-block h3 { text-indent: 2em; }
 .article-content img { width: 100%; border-radius: var(--radius-md); margin: 24px 0; }
 .article-content ul { list-style: disc; padding-left: 24px; margin-bottom: 18px; }
 .article-content li { margin-bottom: 8px; }
 .article-content blockquote { border-left: 4px solid var(--gold-500); background: var(--bg); padding: 16px 20px; margin: 20px 0; color: var(--muted); }
+/* 文章正文内的常见问题：独立浅色卡片，避免复用深色优势模块的白色文字 */
+.article-content .faq-list { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 8px 0 24px; }
+.article-content .faq-item { background: #F8FAFC; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 20px; }
+.article-content .faq-item h3 { font-size: 17px; line-height: 1.6; margin: 0 0 8px; color: var(--navy-800); }
+.article-content .faq-item p { font-size: 15px; line-height: 1.85; margin: 0; color: var(--muted); text-indent: 2em; }
+/* 兼容历史文章中复用 .feature-item 的写法，防止正文白底上出现白字 */
+.article-content .feature-grid { grid-template-columns: 1fr; gap: 14px; }
+.article-content .feature-item { background: #F8FAFC; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 16px 20px; }
+.article-content .feature-item h3 { font-size: 17px; margin: 0 0 8px; color: var(--navy-800); }
+.article-content .feature-item p { font-size: 15px; margin: 0; color: var(--muted); text-indent: 2em; }
 
 /* ---------- 404 ---------- */
 .error-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: var(--bg); padding: 40px 24px; }
